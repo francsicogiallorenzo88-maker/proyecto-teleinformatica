@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 456.04, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -32.4,
+      "left": 291.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 23.45,
+      "left": 248.2,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -172.5,
+      "left": 484.2,
+      "attrs": { "temperature": "20.3" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 185.6,
+      "left": 192.8,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "white", [ "h-0.37", "v-54.8", "h38.4" ] ],
+    [ "esp:GND.3", "dht1:GND", "white", [ "h47.48", "v-112.4", "h-76.8" ] ],
+    [ "dht1:SDA", "esp:15", "white", [ "v48", "h76.9", "v179.6" ] ],
+    [ "ldr1:AO", "esp:34", "blue", [ "h19.2", "v-115.9", "v-50.8" ] ],
+    [ "esp:3V3", "ldr1:VCC", "blue", [ "h0" ] ],
+    [ "ldr1:GND", "esp:GND.1", "blue", [ "h48", "v-60.8" ] ],
+    [ "led1:C", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "esp:GND.2", "black", [ "v-67.2", "h308.4" ] ],
+    [ "led1:A", "esp:13", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
